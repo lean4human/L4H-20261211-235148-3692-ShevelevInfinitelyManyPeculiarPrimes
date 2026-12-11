@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235148-3692-ShevelevInfinitelyManyPeculiarPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every nonnegative integer $B$ there exists a peculiar prime $p>B$.",
+          "title": "Shevelev’s conjecture on infinitely many peculiar primes",
+          "value": "The conjecture asks whether the count of primes greater than half a prime and at most that prime takes infinitely many values that each occur at exactly one prime. Proposition nineteen identifies these primes as those that are both Ramanujan and Labos primes."
+        },
+        "zh": {
+          "statement": "证明对每个非负整数 $B$，都存在一个奇异素数 $p>B$。",
+          "title": "舍韦列夫关于奇异素数有无穷多个的猜想",
+          "value": "对每个素数，数出大于它的一半且不超过它的素数。猜想询问是否有无穷多个计数值分别只在唯一一个素数处取得。命题十九将这些奇异素数刻画为同时属于拉马努金素数和拉博斯素数的素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Shevelev"
+        ],
+        "locator": "Section eleven, Conjecture forty-one, page fourteen",
+        "path": "README.md",
+        "prior_credit": "Vladimir Shevelev posed the conjecture in the cited paper and proved the characterization of peculiar primes in Proposition nineteen.",
+        "revision": "6cb7f77c9e87bf1f06a86fa6541ace4ef6127dd6",
+        "sha256": "8a57437af90cf87b45b9693c1149ac30d243c5287c1162f8db8e6c928b0f0778"
+      },
+      "state": "preparing",
+      "target_digest": "c071f498e9d66ef821e8b9191ad3dbe1b999e35759f1f8bb71543780db97379e"
+    }
+  }
 }
