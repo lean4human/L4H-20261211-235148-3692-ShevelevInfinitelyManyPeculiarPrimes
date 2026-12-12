@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound may be zero. Two is eligible as a prime witness when it lies above the bound and satisfies uniqueness.",
+      "clause": "infinitude",
+      "conclusion": "An infinite subset of the natural numbers is unbounded. Conversely a set meeting every strict tail is infinite. This preserves the conjecture as a positive assertion.",
+      "definitions": "The set under discussion consists of primes whose own half-to-full prime count is unique among prime inputs.",
+      "dependencies": "The equivalence uses finiteness of each initial segment and the existence of an upper bound for every finite subset of natural numbers.",
+      "hypotheses": "The bound is arbitrary and the existential candidate is required to be prime before applying the uniqueness condition.",
+      "nonvacuity": "Every bound requires a genuine witness. A finite list of peculiar primes cannot meet all strict tails.",
+      "quantifiers": "For every natural bound there must exist a strictly larger prime that satisfies the complete peculiarity predicate.",
+      "scope_and_credit": "Vladimir Shevelev states the conjecture on printed page fourteen. The same-index separation question in Conjecture forty has its own statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half of two is one and the halves of odd primes are not integers. Inclusion of the upper half in a counting difference contributes zero.",
+      "clause": "compatibility",
+      "conclusion": "Equality of the two interval counts rearranges to equality of the two individual counts. Hence incompatibility is inequality of those counts.",
+      "definitions": "The half-to-full count subtracts the inclusive count at half a prime from the inclusive count at the prime itself.",
+      "dependencies": "Inclusive prime counting is monotone. The natural differences therefore agree with the corresponding integer differences used in the rearrangement.",
+      "hypotheses": "The original interval test concerns two different primes. The smaller prime determines the lower limits in both intervals.",
+      "nonvacuity": "The interval comparison is meaningful even for an empty interval. The formulation requires uniqueness of the count among all distinct primes.",
+      "quantifiers": "Order the pair of distinct primes for computing interval counts. The Lean definition supplies an individual count for each prime.",
+      "scope_and_credit": "Shevelev defines compatibility and peculiarity in Section Four. Proposition nineteen confirms the interpretation using unique counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-comparison is excluded. All other primes may be compared, regardless of their order relative to the chosen prime.",
+      "clause": "uniqueness",
+      "conclusion": "The frozen formula gives the candidate count first and Lean gives the comparison count first. Inequality is symmetric.",
+      "definitions": "The count attached to each prime includes primes through that prime and excludes primes at or below its half.",
+      "dependencies": "The count definition and the rearranged compatibility equality supply this criterion. Natural floor division preserves the prime counts at the halves.",
+      "hypotheses": "The surrounding conjunction ensures candidate primality. The implications guard the comparison by primality and distinctness.",
+      "nonvacuity": "The uniqueness requirement ranges over the whole prime set other than the witness. The outer existence requires a prime with that property.",
+      "quantifiers": "For every natural comparison input, primality and difference from the chosen prime imply inequality of the two counts.",
+      "scope_and_credit": "The original definition and the proof of Proposition nineteen both support the uniqueness criterion. The latter characterizes the witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full interval includes the larger prime and excludes the smaller. The halved interval is open at both ends, including the case when the smaller prime is two.",
+      "clause": "interval-endpoints",
+      "conclusion": "The stated differences equal the two interval counts. Their equality rearranges to equality of the Lean half-to-full counts.",
+      "definitions": "A difference of inclusive prime counts excludes the lower endpoint and includes the upper endpoint. The upper half is not a prime.",
+      "dependencies": "An inclusive prime count at a nonnegative real number agrees with the count at its floor. Natural division by two implements that floor.",
+      "hypotheses": "Order ensures nonnegative interval count differences and primality ensures that neither real half is prime.",
+      "nonvacuity": "The interval identities also apply to adjacent primes and allow the half interval to contain zero primes.",
+      "quantifiers": "For any two primes in increasing order, compute the prime counts in the corresponding halved and full intervals.",
+      "scope_and_credit": "The choices of open and closed endpoints follow Shevelev’s definition in Section Four on printed page five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ec7156373fcbaa2b85c87ecee124afe82681f832a563b04ef516384f633dc67",
+  "repository": "lean4human/L4H-20261211-235148-3692-ShevelevInfinitelyManyPeculiarPrimes",
+  "reviewer_operation": "site-review-HJUf9kbaD7HmL-gJ_pJ7xJ8AFCv_aDEm1yHQZMIiHGk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed journal article states Conjecture forty-one on printed page fourteen and defines peculiarity through compatibility on printed page five. The frozen text expresses infinitude by unboundedness and compares every distinct prime. Lean preserves both primality conditions, the half-to-full counts, and the strict bound. Proposition nineteen characterizes the witnesses and Corollary twenty assumes their infinitude.",
+  "source_digest": "8a57437af90cf87b45b9693c1149ac30d243c5287c1162f8db8e6c928b0f0778",
+  "target_id": "proposition"
+}

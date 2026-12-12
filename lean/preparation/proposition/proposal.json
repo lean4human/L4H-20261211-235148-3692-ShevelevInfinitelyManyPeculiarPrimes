@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every nonnegative integer $B$ there exists a peculiar prime $p>B$.",
+      "id": "infinitude",
+      "lean_fragment": "  ∀ B : ℕ, ∃ p : ℕ,\n    B < p ∧ p.Prime ∧\n      ∀ q : ℕ, q.Prime → q ≠ p → count q ≠ count p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\pi(x)$ be the number of primes at most $x$. For distinct primes $p<q$, call $p$ and $q$ compatible if the intervals $(p/2,q/2)$ and $(p,q]$ contain the same number of primes. Compatibility is symmetric. A prime is peculiar if it is compatible with no other prime.",
+      "id": "compatibility",
+      "lean_fragment": "  let count (p : ℕ) : ℕ := Nat.primeCounting p - Nat.primeCounting (p / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, a prime $p$ is peculiar if for every prime $q\\ne p$ we have\n$$\\pi(p)-\\pi(p/2)\\ne\\pi(q)-\\pi(q/2).$$",
+      "id": "uniqueness",
+      "lean_fragment": "    B < p ∧ p.Prime ∧\n      ∀ q : ℕ, q.Prime → q ≠ p → count q ≠ count p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Indeed, the half of a prime is never prime, so for $p<q$ the two interval counts are $\\pi(q/2)-\\pi(p/2)$ and $\\pi(q)-\\pi(p)$.",
+      "id": "interval-endpoints",
+      "lean_fragment": "  let count (p : ℕ) : ℕ := Nat.primeCounting p - Nat.primeCounting (p / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6cb7f77c9e87bf1f06a86fa6541ace4ef6127dd6",
+  "reading": {
+    "en": {
+      "contribution": "The formalization uses arbitrary natural bounds for infinitude and expresses peculiarity as uniqueness of the half-to-full count among all prime inputs.",
+      "credit": "Vladimir Shevelev posed Conjecture forty-one in his journal article and proved the characterization of peculiar primes in Proposition nineteen.",
+      "motivation": "Count the primes strictly above half a prime and at most that prime. The conjecture asks whether infinitely many primes each have a count attained at just that prime.",
+      "statement": "Prove that for every nonnegative integer $B$ there exists a peculiar prime $p>B$.",
+      "title": "Shevelev’s conjecture on infinitely many peculiar primes"
+    },
+    "zh": {
+      "contribution": "形式化用任意自然数界表达无穷性，用自然数上的素数计数表达该计数在全部素数输入中的唯一性。",
+      "credit": "弗拉基米尔·舍韦列夫在期刊论文中提出猜想四十一，并在命题十九中证明奇异素数的刻画。",
+      "motivation": "数出严格大于一个素数的一半且不超过这个素数的素数。猜想询问是否有无穷多个素数，各自的计数值都只在该素数处取得。",
+      "statement": "证明对每个非负整数 $B$，都存在一个奇异素数 $p>B$。",
+      "title": "舍韦列夫关于奇异素数有无穷多个的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235148-3692-ShevelevInfinitelyManyPeculiarPrimes",
+  "review_scope": {
+    "boundary_cases": "The bound can be zero. The half of two is one and odd prime halves are nonintegers, so neither half-endpoint is prime. The candidate prime is excluded from comparison with itself.",
+    "correspondence": {
+      "conclusion": "For each natural bound there exists a larger prime whose count of primes above its half and through itself differs from the count for every other prime.",
+      "correspondence": "Infinitude of a set of natural numbers is equivalent to unboundedness. Equality of the two ordered interval counts rearranges to equality of the individual half-to-full counts.",
+      "definitions": "A prime is peculiar when it is compatible with no other prime. Compatibility compares the prime counts in the open interval of halves and the interval of the primes with its upper endpoint included.",
+      "hypotheses": "The witness and every distinct comparison input are prime. The bound ranges over all natural numbers. There are no further hypotheses.",
+      "reviewer": "site-review-HJUf9kbaD7HmL-gJ_pJ7xJ8AFCv_aDEm1yHQZMIiHGk",
+      "scope": "The target is the positive assertion of Conjecture forty-one. Proposition nineteen characterizes the witnesses. Corollary twenty assumes their infinitude to derive a lower limit statement.",
+      "source_statement": "Shevelev asks for infinitely many peculiar primes in Conjecture forty-one on printed page fourteen, using the definition in Section Four."
+    },
+    "dependencies": "The target imports Mathlib and uses natural primality and inclusive prime counting. Monotonicity makes natural subtraction exact for the count from half a prime to the prime.",
+    "domains": "The Lean variables are natural numbers. Prime predicates restrict both prime inputs. Natural division by two takes the floor and preserves prime counting at the real half.",
+    "nonvacuity": "The existential witness must be an actual prime above the bound. Its uniqueness test applies to every other prime, including primes below it and above it.",
+    "preparer": "site-publication-6cb7f77c9e87bf1f06a86fa6541ace4ef6127dd6",
+    "reviewer": "site-review-HJUf9kbaD7HmL-gJ_pJ7xJ8AFCv_aDEm1yHQZMIiHGk",
+    "source_sha256": "8a57437af90cf87b45b9693c1149ac30d243c5287c1162f8db8e6c928b0f0778",
+    "target_digest": "c071f498e9d66ef821e8b9191ad3dbe1b999e35759f1f8bb71543780db97379e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Shevelev"
+    ],
+    "locator": "Section eleven, Conjecture forty-one, page fourteen",
+    "path": "README.md",
+    "prior_credit": "Vladimir Shevelev posed the conjecture in the cited paper and proved the characterization of peculiar primes in Proposition nineteen.",
+    "revision": "6cb7f77c9e87bf1f06a86fa6541ace4ef6127dd6",
+    "sha256": "8a57437af90cf87b45b9693c1149ac30d243c5287c1162f8db8e6c928b0f0778"
+  },
+  "source_digest": "8a57437af90cf87b45b9693c1149ac30d243c5287c1162f8db8e6c928b0f0778",
+  "sources": {
+    "README.md": {
+      "sha256": "8a57437af90cf87b45b9693c1149ac30d243c5287c1162f8db8e6c928b0f0778"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let count (p : ℕ) : ℕ := Nat.primeCounting p - Nat.primeCounting (p / 2)\n  ∀ B : ℕ, ∃ p : ℕ,\n    B < p ∧ p.Prime ∧\n      ∀ q : ℕ, q.Prime → q ≠ p → count q ≠ count p\n",
+    "state": "preparing",
+    "target_digest": "c071f498e9d66ef821e8b9191ad3dbe1b999e35759f1f8bb71543780db97379e"
+  },
+  "target_id": "proposition"
+}
