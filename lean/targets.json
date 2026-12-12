@@ -24,6 +24,30 @@
           "value": "对每个素数，数出大于它的一半且不超过它的素数。猜想询问是否有无穷多个计数值分别只在唯一一个素数处取得。命题十九将这些奇异素数刻画为同时属于拉马努金素数和拉博斯素数的素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound can be zero. The half of two is one and odd prime halves are nonintegers, so neither half-endpoint is prime. The candidate prime is excluded from comparison with itself.",
+        "correspondence": {
+          "conclusion": "For each natural bound there exists a larger prime whose count of primes above its half and through itself differs from the count for every other prime.",
+          "correspondence": "Infinitude of a set of natural numbers is equivalent to unboundedness. Equality of the two ordered interval counts rearranges to equality of the individual half-to-full counts.",
+          "definitions": "A prime is peculiar when it is compatible with no other prime. Compatibility compares the prime counts in the open interval of halves and the interval of the primes with its upper endpoint included.",
+          "hypotheses": "The witness and every distinct comparison input are prime. The bound ranges over all natural numbers. There are no further hypotheses.",
+          "reviewer": "site-review-HJUf9kbaD7HmL-gJ_pJ7xJ8AFCv_aDEm1yHQZMIiHGk",
+          "scope": "The target is the positive assertion of Conjecture forty-one. Proposition nineteen characterizes the witnesses. Corollary twenty assumes their infinitude to derive a lower limit statement.",
+          "source_statement": "Shevelev asks for infinitely many peculiar primes in Conjecture forty-one on printed page fourteen, using the definition in Section Four."
+        },
+        "dependencies": "The target imports Mathlib and uses natural primality and inclusive prime counting. Monotonicity makes natural subtraction exact for the count from half a prime to the prime.",
+        "domains": "The Lean variables are natural numbers. Prime predicates restrict both prime inputs. Natural division by two takes the floor and preserves prime counting at the real half.",
+        "evidence": {
+          "audit_sha256": "1339c3bf952172054f268bd24ed255fe3475e1565ff3392a4d96549d0cd12609",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ec7156373fcbaa2b85c87ecee124afe82681f832a563b04ef516384f633dc67"
+        },
+        "nonvacuity": "The existential witness must be an actual prime above the bound. Its uniqueness test applies to every other prime, including primes below it and above it.",
+        "preparer": "site-publication-6cb7f77c9e87bf1f06a86fa6541ace4ef6127dd6",
+        "reviewer": "site-review-HJUf9kbaD7HmL-gJ_pJ7xJ8AFCv_aDEm1yHQZMIiHGk",
+        "source_sha256": "8a57437af90cf87b45b9693c1149ac30d243c5287c1162f8db8e6c928b0f0778",
+        "target_digest": "c071f498e9d66ef821e8b9191ad3dbe1b999e35759f1f8bb71543780db97379e"
+      },
       "source": {
         "authors": [
           "Vladimir Shevelev"
@@ -34,7 +58,7 @@
         "revision": "6cb7f77c9e87bf1f06a86fa6541ace4ef6127dd6",
         "sha256": "8a57437af90cf87b45b9693c1149ac30d243c5287c1162f8db8e6c928b0f0778"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c071f498e9d66ef821e8b9191ad3dbe1b999e35759f1f8bb71543780db97379e"
     }
   }
